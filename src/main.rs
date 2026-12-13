@@ -1078,8 +1078,8 @@ impl Game {
             self.player = p;
             return;
         }
-        let mut kx = 0.0;
-        let mut ky = 0.0;
+        let mut kx: f32 = 0.0;
+        let mut ky: f32 = 0.0;
         if is_key_down(KeyCode::Left) || is_key_down(KeyCode::A) { kx -= 1.0; }
         if is_key_down(KeyCode::Right) || is_key_down(KeyCode::D) { kx += 1.0; }
         if is_key_down(KeyCode::Up) || is_key_down(KeyCode::W) { ky -= 1.0; }
