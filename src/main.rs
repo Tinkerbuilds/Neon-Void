@@ -2231,7 +2231,7 @@ async fn main() {
         let sy = tr * 13.0 * (game.t * 73.0 + 1.3).cos();
         clear_background(Color::new(0.008, 0.004, 0.02, 1.0));
         set_camera(&Camera2D {
-            zoom: vec2(2.0 * scale / sw, -2.0 * scale / sh),
+            zoom: vec2(2.0 * scale / sw, 2.0 * scale / sh),
             target: vec2(VW * 0.5 + sx, vh * 0.5 + sy),
             ..Default::default()
         });
