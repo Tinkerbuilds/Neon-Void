@@ -1,0 +1,28 @@
+[package]
+name = "neonvoid"
+version = "1.0.0"
+edition = "2021"
+
+[dependencies]
+macroquad = "0.4"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+
+# ===== Android: cargo-quad-apk (image docker notfl3/cargo-apk) =====
+[package.metadata.android]
+package_name = "com.kamu.neonvoid"
+label = "NEON VOID"
+build_targets = ["aarch64-linux-android"]
+min_sdk_version = 23
+target_sdk_version = 29
+version_code = 1
+version_name = "1.0"
+fullscreen = true
+
+[package.metadata.android.activity_attributes]
+"android:screenOrientation" = "portrait"
