@@ -1274,25 +1274,33 @@ impl Game {
     // ---------- kematian & tabrakan ----------
 
     fn on_enemy_death(&mut self, i: usize) {
-        self.mult = new_mult;
-            self.flash = 0.5;
-        }
-            self.popup(pp + vec2(0.0, -40.0), format!("COMBO x{}", new_mult), C_AMBER, 20.0);
-            self.trauma = 1.0;
-        if new_mult > self.mult {
-        self.combo += 1;
-        self.ring(e.pos, col, e.r * 3.2);
-        self.popup(e.pos, format!("+{}", gain), C_WHITE, 16.0);
         let e = self.enemies[i];
-            self.snd.play(&self.snd.bigboom, 0.75, self.muted);
-        self.combo_heat = 2.2;
-        self.trauma = (self.trauma + if e.kind == EKind::Tank { 0.25 } else { 0.12 }).min(1.0);
         let pp = self.player.pos;
-            for k in 0..5 {
-        self.snd.play(&self.snd.boom, 0.35, self.muted);
         let vh = self.vh;
-                let ox = self.rng.range(-40.0, 40.0);
+        self.kills += 1;
+        self.combo += 1;
+        self.combo_heat = 2.2;
+        let new_mult = 1 + (self.combo / 4).min(7);
+        if new_mult > self.mult {
+            self.popup(pp + vec2(0.0, -40.0), format!("COMBO x{}", new_mult), C_AMBER, 20.0);
+        }
+        self.mult = new_mult;
+        let gain = e.score * self.mult;
+        self.score += gain;
+        self.popup(e.pos, format!("+{}", gain), C_WHITE, 16.0);
+        let col = ekind_col(e.kind);
+        self.burst(e.pos, col, (e.r * 0.9) as usize, 220.0);
+        self.burst(e.pos, C_WHITE, 6, 140.0);
+        self.ring(e.pos, col, e.r * 3.2);
+        self.trauma = (self.trauma + if e.kind == EKind::Tank { 0.25 } else { 0.12 }).min(1.0);
+        self.snd.play(&self.snd.boom, 0.35, self.muted);
         if e.kind == EKind::Boss {
+            self.slowmo = 1.0;
+            self.trauma = 1.0;
+            self.flash = 0.5;
+            self.snd.play(&self.snd.bigboom, 0.75, self.muted);
+            for k in 0..5 {
+                let ox = self.rng.range(-40.0, 40.0);
                 let oy = self.rng.range(-40.0, 40.0);
                 let c = if k % 2 == 0 { C_MAGENTA } else { C_AMBER };
                 self.ring(e.pos + vec2(ox, oy), c, 120.0 + k as f32 * 30.0);
@@ -1326,7 +1334,7 @@ impl Game {
                 self.drop(e.pos, kind);
             }
         }
-}
+    }
     fn collide(&mut self) {
         let mut hit_sfx = false;
         for bi in (0..self.bullets.len()).rev() {
